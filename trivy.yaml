@@ -1,0 +1,22 @@
+
+# Trivy Security Configuration
+
+scan:
+  scanners:
+    - vuln
+    - misconfig
+    - secret
+
+severity:
+  - HIGH
+  - CRITICAL
+
+ignore-unfixed: true
+
+exit-code: 1
+
+format: table
+
+no-progress: true
+
+timeout: 10m

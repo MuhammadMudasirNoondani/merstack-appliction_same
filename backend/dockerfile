@@ -1,0 +1,36 @@
+# --- Stage 1: Install Dependencies & Build (if using TypeScript) ---
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+
+# Uncomment the line below if your backend uses TypeScript
+# RUN npm run build
+
+# --- Stage 2: Production Image ---
+FROM node:20-alpine
+
+# Set environment to production
+ENV NODE_ENV=development 
+
+WORKDIR /app
+
+# Copy only package files and install production-only dependencies
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+# Copy application code from Stage 1 (Change '.' to '/app/dist' if using TypeScript)
+COPY --from=builder /app .
+
+# Switch to non-root user for security
+USER node
+
+# Expose the port your backend runs on
+EXPOSE 5000
+
+# Start the server (Change 'server.js' to your entry file, e.g., 'dist/index.js')
+CMD ["node", "src/server.js"]
