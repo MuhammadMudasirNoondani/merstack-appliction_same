@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+
+metadata:
+  name: hardware-shop-project
+  namespace: argocd
+
+spec:
+  description: Argo CD project for Hardware Shop Management
+
+  sourceRepos:
+    - 'https://github.com/MuhammadMudasirNoondani/Harware-Shop-Mangement.git'
+
+  destinations:
+    - namespace: my-namespace
+      server: https://kubernetes.default.svc

@@ -1,0 +1,45 @@
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongo-db
+  namespace: my-namespace
+  labels:
+    app: mongo-db
+
+spec:
+  serviceName: mongo-internal
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: mongo-db
+
+  template:
+    metadata:
+      labels:
+        app: mongo-db
+
+    spec:
+      containers:
+        - name: mongodb
+          image: mongo:8
+          ports:
+            - name: mongodb
+              containerPort: 27017
+              protocol: TCP
+
+          volumeMounts:
+            - name: mongo-storage
+              mountPath: /data/db
+
+  volumeClaimTemplates:
+    - metadata:
+        name: mongo-storage
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+        storageClassName: standard
